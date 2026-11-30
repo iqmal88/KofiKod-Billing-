@@ -74,6 +74,7 @@
         .btn-brand-submit:hover { background-color: #1253B4; }
         .auth-card, .card { border-color: #E3EAF3 !important; box-shadow: 0 18px 55px rgba(18,58,109,.12); }
         .form-control:focus { border-color: #6B9DF4; box-shadow: 0 0 0 .2rem rgba(47,111,237,.13); }
+        @stack('styles')
     </style>
 </head>
 <body>
