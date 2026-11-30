@@ -211,7 +211,7 @@
     .bg-light-focus:focus {
         background-color: #ffffff !important;
         border-color: var(--accent-brown) !important;
-        box-shadow: 0 0 0 0.25rem rgba(140, 109, 83, 0.15) !important;
+        box-shadow: 0 0 0 0.25rem rgba(47, 111, 237, 0.15) !important;
     }
     .input-group:focus-within .input-group-text {
         border-color: var(--accent-brown) !important;
@@ -222,7 +222,7 @@
         border-color: #DCDAD7 !important;
     }
     .btn-action-trigger:hover {
-        background-color: #73563E !important;
+        background-color: #1453B4 !important;
     }
     /* Smooth fix to make CKEditor look seamless with the rounded cards design */
     .ck-editor__editable_inline {

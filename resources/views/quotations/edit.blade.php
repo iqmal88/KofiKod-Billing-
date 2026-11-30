@@ -81,7 +81,7 @@
         box-shadow: 0 1px 2px rgba(0,0,0,0.04) !important;
     }
     .btn-update-trigger:hover {
-        background-color: #73563E !important;
+        background-color: #1453B4 !important;
     }
     
     /* Global form focus styling updates mapped contextually across the quotation building sub-modules */
@@ -89,7 +89,7 @@
     .card-body form textarea:focus, 
     .card-body form select:focus {
         border-color: var(--accent-brown) !important;
-        box-shadow: 0 0 0 0.25rem rgba(140, 109, 83, 0.15) !important;
+        box-shadow: 0 0 0 0.25rem rgba(47, 111, 237, 0.15) !important;
     }
 
     /* CKEditor theme aesthetic border customization injection matching card profiles */

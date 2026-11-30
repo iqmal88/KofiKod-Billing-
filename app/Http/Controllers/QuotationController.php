@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
+use App\Models\CompanySetting;
 use App\Models\PaymentTerm;
 use App\Models\Quotation;
 use App\Models\QuotationItem;
@@ -252,7 +253,9 @@ class QuotationController extends Controller
             'paymentTerms'
         ]);
 
-        $pdf = Pdf::loadView('pdf.quotation', compact('quotation'));
+        $company = CompanySetting::first();
+
+        $pdf = Pdf::loadView('pdf.quotation', compact('quotation', 'company'));
 
         return $pdf->download($quotation->quotation_no . '.pdf');
     }

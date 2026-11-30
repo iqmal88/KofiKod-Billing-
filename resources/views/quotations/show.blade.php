@@ -17,11 +17,11 @@
                 <i class="bi bi-arrow-left me-1.5"></i> Back
             </a>
 
-            <a href="{{ route('invoices.generate', $quotation) }}" class="btn text-white px-3 py-2 rounded-3 d-inline-flex align-items-center small font-medium shadow-xs btn-submit-action" style="background: var(--sidebar-bg, #1E291B);">
+            <a href="{{ route('invoices.generate', $quotation) }}" class="btn text-white px-3 py-2 rounded-3 d-inline-flex align-items-center small font-medium shadow-xs btn-submit-action" style="background: var(--sidebar-bg, #123A6D);">
                 <i class="bi bi-receipt me-1.5"></i> Generate Invoice
             </a>
 
-            <a href="{{ route('change-requests.create', ['quotation' => $quotation->id]) }}" class="btn btn-warning text-white px-3 py-2 rounded-3 d-inline-flex align-items-center small font-medium shadow-xs" style="background: var(--accent-brown, #8C6D53); border: 0;">
+            <a href="{{ route('change-requests.create', ['quotation' => $quotation->id]) }}" class="btn btn-warning text-white px-3 py-2 rounded-3 d-inline-flex align-items-center small font-medium shadow-xs" style="background: var(--accent-brown, #2F6FED); border: 0;">
                 <i class="bi bi-arrow-repeat me-1.5"></i> New Change Request
             </a>
 
@@ -135,7 +135,7 @@
                             </h5>
                             <p class="text-muted small mb-0 mt-0.5">Additional variations outside the original quotation scope.</p>
                         </div>
-                        <a href="{{ route('change-requests.create', ['quotation' => $quotation->id]) }}" class="btn btn-warning btn-sm text-white rounded-3 px-3 py-1.5 font-medium shadow-xs" style="background: var(--accent-brown, #8C6D53); border: 0;">
+                        <a href="{{ route('change-requests.create', ['quotation' => $quotation->id]) }}" class="btn btn-warning btn-sm text-white rounded-3 px-3 py-1.5 font-medium shadow-xs" style="background: var(--accent-brown, #2F6FED); border: 0;">
                             <i class="bi bi-plus-circle me-1"></i> New Change Request
                         </a>
                     </div>
@@ -256,15 +256,15 @@
     .shadow-xs { box-shadow: 0 1px 2px rgba(0,0,0,0.04) !important; }
     
     .cr-link {
-        color: var(--accent-brown, #8C6D53);
+        color: var(--accent-brown, #2F6FED);
         transition: color 0.15s ease;
     }
     .cr-link:hover {
-        color: #5C4635;
+        color: #2457A6;
     }
 
     .btn-submit-action:hover {
-        background-color: #2D3E29 !important;
+        background-color: #1B4D88 !important;
     }
 
     .border-bottom-dashed {

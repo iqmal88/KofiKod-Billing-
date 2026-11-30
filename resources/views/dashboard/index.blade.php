@@ -72,7 +72,7 @@
 
     <div class="row g-4 mb-4">
         <div class="col-md-6">
-            <div class="card border-0 shadow-sm rounded-4 text-white overflow-hidden" style="background: linear-gradient(135deg, #1E291B 0%, #2D3E29 100%);">
+            <div class="card border-0 shadow-sm rounded-4 text-white overflow-hidden" style="background: linear-gradient(135deg, #123A6D 0%, #1B4D88 100%);">
                 <div class="card-body p-4 position-relative">
                     <div class="position-absolute end-0 bottom-0 opacity-10 mb-n3 me-n2">
                         <i class="bi bi-cash-stack" style="font-size: 9rem;"></i>
@@ -89,7 +89,7 @@
         </div>
 
         <div class="col-md-6">
-            <div class="card border-0 shadow-sm rounded-4 text-white overflow-hidden" style="background: linear-gradient(135deg, #8C6D53 0%, #73563E 100%);">
+            <div class="card border-0 shadow-sm rounded-4 text-white overflow-hidden" style="background: linear-gradient(135deg, #2F6FED 0%, #1453B4 100%);">
                 <div class="card-body p-4 position-relative">
                     <div class="position-absolute end-0 bottom-0 opacity-10 mb-n3 me-n2">
                         <i class="bi bi-clock-history" style="font-size: 9rem;"></i>

@@ -20,7 +20,7 @@
         
         /* Typography System */
         h1, h2, h3, h4 {
-            color: #0F172A;
+            color: #123A6D;
             margin: 0;
             font-weight: 700;
         }
@@ -43,18 +43,19 @@
         
         /* Top Branding Header */
         .header-boundary {
-            border-bottom: 2px solid #0F172A;
-            padding-bottom: 20px;
+            border-bottom: 1px solid #DCE6F2;
+            background: #F7FAFF;
+            padding: 14px 12px 18px;
             margin-bottom: 25px;
         }
         .brand-title {
             font-size: 24px;
-            color: #0F172A;
+            color: #123A6D;
             letter-spacing: -0.5px;
         }
         .brand-accent {
             font-size: 11px;
-            color: #9A7B56; /* Accent Bronze */
+            color: #2F6FED; /* Accent Bronze */
             font-weight: 500;
             margin-top: 1px;
             margin-bottom: 6px;
@@ -68,14 +69,14 @@
             font-size: 26px;
             font-weight: 300;
             letter-spacing: 3px;
-            color: #0F172A;
+            color: #1763D1;
             line-height: 1;
             margin-bottom: 15px;
         }
         
         /* Refined Section Sub-Dividers */
         .line-divider {
-            border-bottom: 1px solid #9A7B56; /* Thin bronze separator line */
+            border-bottom: 1px solid #B7CEF3;
             margin-top: 5px;
             margin-bottom: 12px;
             padding-bottom: 3px;
@@ -83,7 +84,7 @@
         .line-title {
             font-size: 10px;
             font-weight: 700;
-            color: #0F172A;
+            color: #123A6D;
             letter-spacing: 1px;
         }
         
@@ -97,7 +98,7 @@
         }
         .info-value {
             font-size: 11px;
-            color: #0F172A;
+            color: #123A6D;
             font-weight: 500;
             margin-bottom: 4px;
         }
@@ -114,7 +115,7 @@
             color: #64748B;
             letter-spacing: 0.8px;
             padding: 8px 10px;
-            border-bottom: 1px solid #0F172A; /* Crisp black row split */
+            border-bottom: 1px solid #123A6D; /* Crisp black row split */
         }
         .clean-table td {
             padding: 10px 10px;
@@ -137,9 +138,9 @@
             padding: 10px 10px;
             font-size: 13px;
             font-weight: 700;
-            color: #0F172A;
-            border-top: 1px solid #0F172A;
-            border-bottom: 2px double #0F172A; /* Professional double underline accounting finish */
+            color: #123A6D;
+            border-top: 1px solid #123A6D;
+            border-bottom: 2px double #123A6D; /* Professional double underline accounting finish */
         }
         
         /* Rich Text Blocks Styles */
@@ -161,11 +162,11 @@
         <tr>
             <!-- Left Grid Pane: Identity info details -->
             <td width="65%">
-                @if($company && $company->logo)
-                    <img src="{{ public_path('storage/'.$company->logo) }}" style="max-height: 50px; max-width: 160px; object-fit: contain; margin-bottom: 8px; display: block;">
+                @if($company && $company->logo_data_uri)
+                    <img src="{{ $company->logo_data_uri }}" style="max-height: 50px; max-width: 160px; object-fit: contain; margin-bottom: 8px; display: block;">
                 @endif
                 <div class="brand-title">{{ $company->company_name }}</div>
-                @if($company->company_tagline)
+                @if($company->company_tagline && strcasecmp(trim($company->company_tagline), trim($company->company_name)) !== 0)
                     <div class="brand-accent">{{ $company->company_tagline }}</div>
                 @endif
                 <div class="brand-meta">
@@ -179,7 +180,7 @@
             <td width="35%" class="text-right" style="vertical-align: bottom;">
                 <div class="doc-header-title text-uppercase">Quotation</div>
                 <div class="profile-text" style="line-height: 1.4;">
-                    <strong>Quotation No:</strong> <span class="font-monospace" style="color: #9A7B56; font-weight: bold;">{{ $quotation->quotation_no }}</span><br>
+                    <strong>Quotation No:</strong> <span class="font-monospace" style="color: #2F6FED; font-weight: bold;">{{ $quotation->quotation_no }}</span><br>
                     <strong>Issue Date:</strong> {{ \Carbon\Carbon::parse($quotation->quotation_date)->format('d M Y') }}<br>
                     <strong>Validity:</strong> {{ $quotation->validity_days }} Days
                 </div>
@@ -212,7 +213,7 @@
                 <div class="section-divider">
                     <div class="section-title text-uppercase">Project Details</div>
                 </div>
-                <div class="profile-header" style="color: #9A7B56; font-size: 13px;">{{ $quotation->project_name }}</div>
+                <div class="profile-header" style="color: #2F6FED; font-size: 13px;">{{ $quotation->project_name }}</div>
                 <div class="profile-text" style="margin-bottom: 8px;">
                     <strong>Timeline:</strong> <br>
                     {{ $quotation->project_start ? \Carbon\Carbon::parse($quotation->project_start)->format('d M Y') : '—' }} 
@@ -230,7 +231,7 @@
     </table>
 
     <!-- Main Table Module Component Section: Scope items list worksheet lines -->
-    <div class="section-divider" style="font-size: 11px; font-weight: 700; color: #0F172A; text-transform: uppercase; letter-spacing: 1px; margin-top: 20px; margin-bottom: 10px; page-break-inside: avoid;">
+    <div class="section-divider" style="font-size: 11px; font-weight: 700; color: #123A6D; text-transform: uppercase; letter-spacing: 1px; margin-top: 20px; margin-bottom: 10px; page-break-inside: avoid;">
         <div class="section-title text-uppercase">Scope of Work</div>
     </div>
     <table class="clean-table">
@@ -247,10 +248,10 @@
             @foreach($quotation->items as $item)
                 <tr>
                     <td class="text-center" style="color: #94A3B8; font-weight: bold; font-size: 10px;">{{ sprintf('%02d', $loop->iteration) }}</td>
-                    <td style="font-weight: 600; color: #0F172A; font-size: 11px;">{{ $item->item_name }}</td>
+                    <td style="font-weight: 600; color: #123A6D; font-size: 11px;">{{ $item->item_name }}</td>
                     <td class="text-center font-monospace" style="color: #475569;">{{ number_format($item->quantity, 0) }}</td>
                     <td class="text-right font-monospace" style="color: #475569;">RM {{ number_format($item->unit_price, 2) }}</td>
-                    <td class="text-right font-monospace" style="font-weight: 700; color: #0F172A;">RM {{ number_format($item->amount, 2) }}</td>
+                    <td class="text-right font-monospace" style="font-weight: 700; color: #123A6D;">RM {{ number_format($item->amount, 2) }}</td>
                 </tr>
             @endforeach
         </tbody>
@@ -262,24 +263,24 @@
             <thead>
                 <!-- Section Accent Header Row Embedded Directly Inside Table -->
                 <tr>
-                    <th colspan="2" style="background-color: #FFFFFF; padding: 0 0 4px 0; text-align: left; border-bottom: 1px solid #0F172A;">
-                        <span style="font-size: 11px; font-weight: 700; color: #0F172A; text-transform: uppercase; letter-spacing: 1px;">Payment Schedule</span>
+                    <th colspan="2" style="background-color: #FFFFFF; padding: 0 0 4px 0; text-align: left; border-bottom: 1px solid #123A6D;">
+                        <span style="font-size: 11px; font-weight: 700; color: #123A6D; text-transform: uppercase; letter-spacing: 1px;">Payment Schedule</span>
                     </th>
                 </tr>
                 <!-- Sub-column Titles -->
                 <tr>
-                    <th class="text-left" style="border-bottom: 1px solid #8C6D53; font-size: 9px; font-weight: 700; text-transform: uppercase; color: #64748B; letter-spacing: 0.8px; padding: 8px 10px;">Phase</th>
-                    <th class="text-right" style="border-bottom: 1px solid #8C6D53; font-size: 9px; font-weight: 700; text-transform: uppercase; color: #64748B; letter-spacing: 0.8px; padding: 8px 10px;" width="20%">Percentage</th>
+                    <th class="text-left" style="border-bottom: 1px solid #2F6FED; font-size: 9px; font-weight: 700; text-transform: uppercase; color: #64748B; letter-spacing: 0.8px; padding: 8px 10px;">Phase</th>
+                    <th class="text-right" style="border-bottom: 1px solid #2F6FED; font-size: 9px; font-weight: 700; text-transform: uppercase; color: #64748B; letter-spacing: 0.8px; padding: 8px 10px;" width="20%">Percentage</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($quotation->paymentTerms as $term)
                     <tr>
                         <td style="padding: 10px 10px; border-bottom: 1px solid #E2E8F0;">
-                            <strong style="color: #0F172A;">{{ $term->title }}</strong>
+                            <strong style="color: #123A6D;">{{ $term->title }}</strong>
                             @if($term->description)<br><span style="font-size: 9px; color: #64748B;">{{ $term->description }}</span>@endif
                         </td>
-                        <td class="text-right font-monospace" style="font-weight: 700; color: #9A7B56; font-size: 11px; padding: 10px 10px; border-bottom: 1px solid #E2E8F0;">
+                        <td class="text-right font-monospace" style="font-weight: 700; color: #2F6FED; font-size: 11px; padding: 10px 10px; border-bottom: 1px solid #E2E8F0;">
                             {{ number_format($term->percentage, 0) }}%
                         </td>
                     </tr>
@@ -293,11 +294,11 @@
         <tr>
             <!-- Left Side Element: Bank Account pathways detail data box wrapper information frame alignment -->
             <td width="55%" style="vertical-align: bottom;">
-                <div style="background-color: #F8FAFC; border-left: 2px solid #0F172A; padding: 10px 12px; font-size: 10px; color: #475569; border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; border-radius: 0 4px 4px 0;">
-                    <strong style="color: #0F172A; text-transform: uppercase; display: block; margin-bottom: 3px; font-size: 8.5px; letter-spacing: 0.3px;">Bank Details</strong>
+                <div style="background-color: #F8FAFC; border-left: 2px solid #123A6D; padding: 10px 12px; font-size: 10px; color: #475569; border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; border-radius: 0 4px 4px 0;">
+                    <strong style="color: #123A6D; text-transform: uppercase; display: block; margin-bottom: 3px; font-size: 8.5px; letter-spacing: 0.3px;">Bank Details</strong>
                     <strong>Bank Name:</strong> {{ $company->bank_name ?: '-' }}<br>
                     <strong>Account Holder:</strong> {{ $company->bank_holder ?: '-' }}<br>
-                    <strong>Account Number:</strong> <span class="font-monospace" style="font-weight: bold; color: #0F172A;">{{ $company->bank_account ?: '-' }}</span>
+                    <strong>Account Number:</strong> <span class="font-monospace" style="font-weight: bold; color: #123A6D;">{{ $company->bank_account ?: '-' }}</span>
                 </div>
             </td>
             
@@ -352,7 +353,7 @@
                     @endif
                 </div>
                 
-                <div style="border-top: 1px solid #E2E8F0; padding-top: 5px; font-weight: 700; color: #0F172A; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px;">
+                <div style="border-top: 1px solid #E2E8F0; padding-top: 5px; font-weight: 700; color: #123A6D; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px;">
                     {{ $company->company_name }}
                 </div>
             </td>

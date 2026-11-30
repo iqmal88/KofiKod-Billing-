@@ -149,17 +149,17 @@
     .bg-light-focus:focus {
         background-color: #ffffff !important;
         border-color: var(--accent-brown) !important;
-        box-shadow: 0 0 0 0.25rem rgba(140, 109, 83, 0.15) !important;
+        box-shadow: 0 0 0 0.25rem rgba(47, 111, 237, 0.15) !important;
     }
     .input-group:focus-within .input-group-text {
         border-color: var(--accent-brown) !important;
         background-color: #fff !important;
     }
     .btn-brand-primary:hover {
-        background-color: #2D3E29 !important;
+        background-color: #1B4D88 !important;
     }
     .btn-brand-secondary:hover {
-        background-color: #73563E !important;
+        background-color: #1453B4 !important;
     }
     .fs-7 {
         font-size: 0.75rem !important;

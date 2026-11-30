@@ -20,7 +20,7 @@
 
         /* Typography */
         h1, h2, h3, h4 {
-            color: #0F172A;
+            color: #123A6D;
             margin: 0;
             font-weight: 700;
         }
@@ -42,21 +42,23 @@
 
         /* Header Frame */
         .header-boundary {
-            border-bottom: 2px solid #0F172A;
-            padding-bottom: 12px;
+            border-top: 4px solid #1763D1;
+            border-bottom: 1px solid #DCE6F2;
+            background: #F7FAFF;
+            padding: 10px 10px 12px;
             margin-bottom: 15px;
         }
         
         /* Company Name Styling matching Invoice Header */
         .brand-title {
             font-size: 20px;
-            color: #0F172A;
+            color: #123A6D;
             letter-spacing: -0.5px;
             line-height: 1.1;
         }
         .brand-accent {
             font-size: 10px;
-            color: #9A7B56; /* Accent Bronze */
+            color: #2F6FED; /* Accent Bronze */
             font-weight: 500;
             margin-top: 1px;
             margin-bottom: 4px;
@@ -70,14 +72,14 @@
             font-size: 22px;
             font-weight: 300;
             letter-spacing: 2px;
-            color: #0F172A;
+            color: #1763D1;
             line-height: 1;
             margin-bottom: 8px;
         }
 
         /* Dividers & Subheadings */
         .section-divider {
-            border-bottom: 1px solid #9A7B56;
+            border-bottom: 1px solid #B7CEF3;
             margin-top: 2px;
             margin-bottom: 8px;
             padding-bottom: 2px;
@@ -85,7 +87,7 @@
         .section-title {
             font-size: 9.5px;
             font-weight: 700;
-            color: #0F172A;
+            color: #123A6D;
             letter-spacing: 0.8px;
         }
 
@@ -93,7 +95,7 @@
         .profile-header {
             font-size: 11.5px;
             font-weight: 700;
-            color: #0F172A;
+            color: #123A6D;
             margin-bottom: 3px;
         }
         .profile-text {
@@ -115,7 +117,7 @@
             color: #64748B;
             letter-spacing: 0.8px;
             padding: 6px 8px;
-            border-bottom: 1px solid #0F172A;
+            border-bottom: 1px solid #123A6D;
         }
         .clean-table td {
             padding: 7px 8px;
@@ -138,9 +140,9 @@
             padding: 8px;
             font-size: 12px;
             font-weight: 700;
-            color: #0F172A;
-            border-top: 1px solid #0F172A;
-            border-bottom: 2px double #0F172A;
+            color: #123A6D;
+            border-top: 1px solid #123A6D;
+            border-bottom: 2px double #123A6D;
         }
 
         /* Payment Confirmation Box */
@@ -178,8 +180,8 @@
         <tr>
             <!-- Left Grid Pane: Identity info details -->
             <td width="65%">
-                @if($company && $company->logo)
-                    <img src="{{ public_path('storage/'.$company->logo) }}" style="max-height: 38px; max-width: 140px; object-fit: contain; margin-bottom: 4px; display: block;">
+                @if($company && $company->logo_data_uri)
+                    <img src="{{ $company->logo_data_uri }}" style="max-height: 38px; max-width: 140px; object-fit: contain; margin-bottom: 4px; display: block;">
                 @endif
                 <div class="brand-title">{{ $company->company_name ?? 'KOFI AND KOD' }}</div>
                 @if($company && $company->company_tagline)
@@ -197,7 +199,7 @@
             <td width="35%" class="text-right" style="vertical-align: bottom;">
                 <div class="doc-header-title text-uppercase">Receipt</div>
                 <div class="profile-text">
-                    <strong>Receipt No:</strong> <span class="font-monospace" style="color: #9A7B56; font-weight: bold;">{{ $receipt->receipt_no }}</span><br>
+                    <strong>Receipt No:</strong> <span class="font-monospace" style="color: #2F6FED; font-weight: bold;">{{ $receipt->receipt_no }}</span><br>
                     <strong>Payment Date:</strong> {{ $receipt->payment_date->format('d M Y') }}<br>
                     <span class="paid-badge">PAID IN FULL</span>
                 </div>
@@ -232,7 +234,7 @@
                 <div class="section-divider">
                     <div class="section-title text-uppercase">Payment Details</div>
                 </div>
-                <div class="profile-header" style="color: #9A7B56;">{{ $receipt->invoice->quotation->project_name }}</div>
+                <div class="profile-header" style="color: #2F6FED;">{{ $receipt->invoice->quotation->project_name }}</div>
                 <div class="profile-text">
                     <strong>Invoice No:</strong> <span class="font-monospace fw-semibold text-dark">{{ $receipt->invoice->invoice_no }}</span><br>
                     <strong>Payment Method:</strong> {{ $receipt->payment_method }}<br>
@@ -264,7 +266,7 @@
                     </td>
 
                     {{-- DESCRIPTION --}}
-                    <td style="color:#0F172A;">
+                    <td style="color:#123A6D;">
                         <strong style="display:block; font-size:10px;">
                             @if(($item->item_type ?? $item->type) === 'payment_phase' && $item->paymentTerm)
                                 {{ $item->paymentTerm->title }}
@@ -281,14 +283,14 @@
                                 {{ $item->paymentTerm->description }}
                             </div>
                         @elseif(($item->item_type ?? $item->type) === 'change_request')
-                            <div style="color:#9A7B56; font-size:8.5px; margin-top:1px;">
+                            <div style="color:#2F6FED; font-size:8.5px; margin-top:1px;">
                                 Additional Change Request Scope
                             </div>
                         @endif
                     </td>
 
                     {{-- AMOUNT --}}
-                    <td class="text-right font-monospace" style="font-weight:700; color:#0F172A;">
+                    <td class="text-right font-monospace" style="font-weight:700; color:#123A6D;">
                         RM {{ number_format($item->amount, 2) }}
                     </td>
                 </tr>
@@ -353,7 +355,7 @@
                     @endif
                 </div>
                 
-                <div style="border-top: 1px solid #E2E8F0; padding-top: 3px; font-weight: 700; color: #0F172A; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.5px;">
+                <div style="border-top: 1px solid #E2E8F0; padding-top: 3px; font-weight: 700; color: #123A6D; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.5px;">
                     {{ $company->company_name ?? 'KOFI AND KOD' }}
                 </div>
             </td>

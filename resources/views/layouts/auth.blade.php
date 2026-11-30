@@ -15,16 +15,16 @@
 
     <style>
         :root {
-            --brand-forest: #1E291B;   /* Your Dark Forest Green theme baseline */
-            --brand-bronze: #8C6D53;   /* Accent Earth Brown parameter token */
-            --brand-charcoal: #0F172A;
+            --brand-forest: #123A6D;
+            --brand-bronze: #2F6FED;
+            --brand-charcoal: #172B49;
         }
         body {
             font-family: 'Helvetica Neue', Arial, sans-serif;
-            background-color: #F8FAFC;
+            background-color: #F4F7FC;
         }
         .bg-auth-gradient {
-            background: linear-gradient(135deg, var(--brand-forest) 0%, #111810 100%);
+            background: linear-gradient(135deg, var(--brand-forest) 0%, #0B2850 100%);
             position: relative;
             overflow: hidden;
         }
@@ -33,7 +33,7 @@
             content: "";
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background-image: radial-gradient(rgba(140, 109, 83, 0.15) 1px, transparent 0);
+            background-image: radial-gradient(rgba(47, 111, 237, 0.15) 1px, transparent 0);
             background-size: 24px 24px;
             opacity: 0.8;
         }
@@ -47,12 +47,12 @@
             transition: all 0.2s ease;
         }
         .btn-brand-submit:hover {
-            background-color: #2D3E29;
+            background-color: #1B4D88;
             color: #ffffff;
         }
         .form-control-brand-focus:focus {
             border-color: var(--brand-bronze) !important;
-            box-shadow: 0 0 0 0.25rem rgba(140, 109, 83, 0.15) !important;
+            box-shadow: 0 0 0 0.25rem rgba(47, 111, 237, 0.15) !important;
         }
         .input-group:focus-within .input-group-text {
             border-color: var(--brand-bronze) !important;
@@ -69,6 +69,11 @@
             transform: translateX(4px);
             background: rgba(255, 255, 255, 0.07);
         }
+        .bg-auth-gradient { background: linear-gradient(145deg, #123A6D 0%, #0B2850 100%); }
+        .btn-brand-submit { background-color: #1763D1; }
+        .btn-brand-submit:hover { background-color: #1253B4; }
+        .auth-card, .card { border-color: #E3EAF3 !important; box-shadow: 0 18px 55px rgba(18,58,109,.12); }
+        .form-control:focus { border-color: #6B9DF4; box-shadow: 0 0 0 .2rem rgba(47,111,237,.13); }
     </style>
 </head>
 <body>

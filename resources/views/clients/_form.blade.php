@@ -119,7 +119,7 @@
 <style>
     /* Form control aesthetic integration mappings */
     .btn-submit-action:hover {
-        background-color: #2D3E29 !important;
+        background-color: #1B4D88 !important;
     }
     /* Input field grouping error structure logic fallback adjustments */
     .input-group .is-invalid {

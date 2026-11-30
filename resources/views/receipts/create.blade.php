@@ -298,25 +298,25 @@
 
     .bg-light-focus:focus {
         background-color: #ffffff !important;
-        border-color: var(--accent-brown, #8C6D53) !important;
-        box-shadow: 0 0 0 0.25rem rgba(140, 109, 83, 0.15) !important;
+        border-color: var(--accent-brown, #2F6FED) !important;
+        box-shadow: 0 0 0 0.25rem rgba(47, 111, 237, 0.15) !important;
     }
 
     .input-group:focus-within .input-group-text {
-        border-color: var(--accent-brown, #8C6D53) !important;
+        border-color: var(--accent-brown, #2F6FED) !important;
         background-color: #ffffff !important;
     }
 
     .cr-link {
-        color: var(--accent-brown, #8C6D53);
+        color: var(--accent-brown, #2F6FED);
         transition: color 0.15s ease;
     }
     .cr-link:hover {
-        color: #5C4635;
+        color: #2457A6;
     }
 
     .btn-submit-action:hover {
-        background-color: #2D3E29 !important;
+        background-color: #1B4D88 !important;
     }
 </style>
 @endsection
